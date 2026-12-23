@@ -217,6 +217,63 @@
       font-size: 16px;
     }
 
+    /* ACORDEÓN DE CONTRATOS */
+    .carpeta-programa {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .carpeta-header {
+      padding: 13px 14px;
+      background: rgba(212, 175, 55, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold-light);
+      user-select: none;
+    }
+
+    .carpeta-header:hover {
+      background: rgba(212, 175, 55, 0.16);
+    }
+
+    .carpeta-header .icono-flecha {
+      transition: transform 0.3s ease;
+      font-size: 12px;
+      color: var(--gold);
+    }
+
+    .carpeta-programa.abierta .carpeta-header .icono-flecha {
+      transform: rotate(90deg);
+    }
+
+    .carpeta-contenido {
+      display: none;
+      padding: 10px;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(3, 13, 26, 0.6);
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .carpeta-programa.abierta .carpeta-contenido {
+      display: flex;
+    }
+
+    .sub-seccion-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      margin: 4px 0 2px 4px;
+    }
+
     /* BOTONES INFERIORES */
     .btn-reporte {
       width: 100%;
@@ -383,9 +440,7 @@
   </style>
 </head>
 <body>
-
 <div class="container">
-
   <!-- CREDENCIAL OFICIAL -->
   <div class="carnet-wrapper">
     <img src="fondo-carnet.png" alt="Credencial Trascendiendo Fronteras" class="carnet-bg">
@@ -393,7 +448,6 @@
 
   <!-- PANEL CARPETA VIRTUAL -->
   <div class="panel">
-    
     <!-- Bloque PIN -->
     <div id="pinView" class="pin-box">
       <h3>📁 CARPETA VIRTUAL</h3>
@@ -403,7 +457,6 @@
       <button class="btn-verify" onclick="validarPIN()">Acceder a Soportes</button>
       <div id="errorText" class="error-msg">PIN incorrecto. Intente de nuevo.</div>
       
-      <!-- Enlace para recuperar PIN -->
       <div>
         <button class="btn-link-recuperar" onclick="abrirModalRecuperacion()">¿Olvidó su PIN?</button>
       </div>
@@ -411,22 +464,18 @@
 
     <!-- Lista de Archivos -->
     <div id="docsView" class="hidden">
-      
       <!-- 1. IDENTIDAD (IMÁGENES) -->
-      <div class="section-title">Documentos de Identidad</div>
+      <div class="section-title" id="secIdentidadTitulo">Documentos de Identidad</div>
       <div class="docs-list">
-
-        <!-- Cédula -->
-        <button id="btnCedula" class="doc-item" onclick="abrirVisor('Cédula de Ciudadanía', 'cedula.jpg')">
+        <button id="btnCedula" class="doc-item" onclick="abrirVisor(DATOS_TITULAR.tipoDocumento, DATOS_TITULAR.archivoDocumento)">
           <div class="doc-left">
             <span>🪪</span>
-            <span>Cédula de Ciudadanía</span>
+            <span id="txtTipoDocumento">Cédula de Ciudadanía</span>
             <span class="badge-tipo badge-img">FOTO</span>
           </div>
           <span class="doc-arrow">›</span>
         </button>
 
-        <!-- Pasaporte -->
         <button id="btnPasaporte" class="doc-item" onclick="abrirVisor('Pasaporte Vigente', 'pasaporte.jpg')">
           <div class="doc-left">
             <span>✈</span>
@@ -435,14 +484,11 @@
           </div>
           <span class="doc-arrow">›</span>
         </button>
-
       </div>
 
-      <!-- 2. PARTICIPACIONES -->
-      <div class="section-title" id="secParticipacionesTitulo">Participaciones</div>
+      <!-- 2. VOUCHERS -->
+      <div class="section-title" id="secVouchersTitulo">Vouchers</div>
       <div class="docs-list">
-
-        <!-- Vouchers -->
         <a id="btnVouchers" href="vouchers.pdf" target="_blank" class="doc-item">
           <div class="doc-left">
             <span>🧾</span>
@@ -452,7 +498,43 @@
           <span class="doc-arrow">›</span>
         </a>
 
-        <!-- Contrarecibos -->
+        <a id="btnVouchersActivacion" href="vouchers_activacion.pdf" target="_blank" class="doc-item">
+          <div class="doc-left">
+            <span>⚡</span>
+            <span>Vouchers de Activación</span>
+            <span class="badge-tipo badge-pdf">PDF</span>
+          </div>
+          <span class="doc-arrow">›</span>
+        </a>
+
+        <a id="btnVouchersQFS" href="vouchers_qfs.pdf" target="_blank" class="doc-item">
+          <div class="doc-left">
+            <span>🏦</span>
+            <span>Vouchers QFS</span>
+            <span class="badge-tipo badge-pdf">PDF</span>
+          </div>
+          <span class="doc-arrow">›</span>
+        </a>
+
+        <a id="btnVouchersSalvandoVidas" href="vouchers_salvando_vidas.pdf" target="_blank" class="doc-item">
+          <div class="doc-left">
+            <span>❤️</span>
+            <span>Vouchers Salvando Vidas</span>
+            <span class="badge-tipo badge-pdf">PDF</span>
+          </div>
+          <span class="doc-arrow">›</span>
+        </a>
+
+        <a id="btnVouchersArita" href="vouchers_arita_la_plebeya.pdf" target="_blank" class="doc-item">
+          <div class="doc-left">
+            <span>📑</span>
+            <span>Vouchers Arita la Plebeya</span>
+            <span class="badge-tipo badge-pdf">PDF</span>
+          </div>
+          <span class="doc-arrow">›</span>
+        </a>
+
+        <!-- Contrarecibos dentro de Vouchers -->
         <a id="btnContrarecibos" href="contrarecibos.pdf" target="_blank" class="doc-item">
           <div class="doc-left">
             <span>📑</span>
@@ -461,60 +543,74 @@
           </div>
           <span class="doc-arrow">›</span>
         </a>
-
-        <!-- Contratos -->
-        <a id="btnContratos" href="contratos.pdf" target="_blank" class="doc-item">
-          <div class="doc-left">
-            <span>✒️</span>
-            <span>Contratos</span>
-            <span class="badge-tipo badge-pdf">PDF</span>
-          </div>
-          <span class="doc-arrow">›</span>
-        </a>
-
       </div>
 
-      <!-- 3. DOCUMENTOS LEGALES -->
-      <div class="section-title">Documentos Legales</div>
-      <div class="docs-list">
+      <!-- 3. CONTRATOS (CARPETA PRINCIPAL CON DOCUMENTOS Y VOUCHERS) -->
+      <div class="section-title" id="secContratosTitulo">Contratos</div>
+      <div class="carpeta-programa" id="carpetaContratos">
+        <div class="carpeta-header" onclick="toggleCarpeta('carpetaContratos')">
+          <span>📂 Contratos y Expediente</span>
+          <span class="icono-flecha">▶</span>
+        </div>
+        <div class="carpeta-contenido">
+          <!-- Subgrupo: Documentos -->
+          <span class="sub-seccion-label" id="lblContratosDocs">📄 Documentos:</span>
+          <a id="btnContratos" href="contratos.pdf" target="_blank" class="doc-item">
+            <div class="doc-left">
+              <span>✒️</span>
+              <span>Contratos</span>
+              <span class="badge-tipo badge-pdf">PDF</span>
+            </div>
+            <span class="doc-arrow">›</span>
+          </a>
 
-        <a href="nda.pdf" target="_blank" class="doc-item">
-          <div class="doc-left">
-            <span>📜</span>
-            <span>Acuerdo NDA</span>
-            <span class="badge-tipo badge-pdf">PDF</span>
-          </div>
-          <span class="doc-arrow">›</span>
-        </a>
+          <a id="btnNda" href="nda.pdf" target="_blank" class="doc-item">
+            <div class="doc-left">
+              <span>📜</span>
+              <span>Acuerdo NDA</span>
+              <span class="badge-tipo badge-pdf">PDF</span>
+            </div>
+            <span class="doc-arrow">›</span>
+          </a>
 
-        <a href="cis.pdf" target="_blank" class="doc-item">
-          <div class="doc-left">
-            <span>🛡️</span>
-            <span>CIS</span>
-            <span class="badge-tipo badge-pdf">PDF</span>
-          </div>
-          <span class="doc-arrow">›</span>
-        </a>
+          <a id="btnCis" href="cis.pdf" target="_blank" class="doc-item">
+            <div class="doc-left">
+              <span>🛡️</span>
+              <span>CIS</span>
+              <span class="badge-tipo badge-pdf">PDF</span>
+            </div>
+            <span class="doc-arrow">›</span>
+          </a>
 
-        <!-- W-8BEN con ID para control de visibilidad -->
-        <a id="btnW8" href="w8.pdf" target="_blank" class="doc-item">
-          <div class="doc-left">
-            <span>📑</span>
-            <span>W-8BEN</span>
-            <span class="badge-tipo badge-pdf">PDF</span>
-          </div>
-          <span class="doc-arrow">›</span>
-        </a>
+          <a id="btnW8" href="w8.pdf" target="_blank" class="doc-item">
+            <div class="doc-left">
+              <span>📑</span>
+              <span>W-8BEN</span>
+              <span class="badge-tipo badge-pdf">PDF</span>
+            </div>
+            <span class="doc-arrow">›</span>
+          </a>
 
-        <a href="ddr.pdf" target="_blank" class="doc-item">
-          <div class="doc-left">
-            <span>💼</span>
-            <span>Reporte DDR</span>
-            <span class="badge-tipo badge-pdf">PDF</span>
-          </div>
-          <span class="doc-arrow">›</span>
-        </a>
+          <a id="btnDdr" href="ddr.pdf" target="_blank" class="doc-item">
+            <div class="doc-left">
+              <span>💼</span>
+              <span>Reporte DDR</span>
+              <span class="badge-tipo badge-pdf">PDF</span>
+            </div>
+            <span class="doc-arrow">›</span>
+          </a>
 
+          <!-- Subgrupo: Vouchers dentro de Contratos -->
+          <span class="sub-seccion-label" id="lblContratosVouchers" style="margin-top: 6px;">🧾 Vouchers:</span>
+          <a id="btnContratosVouchers" href="vouchers_contratos.pdf" target="_blank" class="doc-item">
+            <div class="doc-left">
+              <span>🧾</span>
+              <span>Vouchers de Contratos</span>
+              <span class="badge-tipo badge-pdf">PDF</span>
+            </div>
+            <span class="doc-arrow">›</span>
+          </a>
+        </div>
       </div>
 
       <!-- BOTÓN PARA GENERAR REPORTE COMPLETO -->
@@ -522,7 +618,7 @@
         <span>📥</span> Descargar Reporte (PDF)
       </button>
 
-      <!-- BOTÓN PARA CAMBIAR CLAVE EN CUALQUIER MOMENTO -->
+      <!-- BOTÓN PARA CAMBIAR CLAVE -->
       <button class="btn-cambiar-clave-secundario" onclick="mostrarModalCambioPIN(false)">
         🔑 Cambiar mi PIN de acceso
       </button>
@@ -530,11 +626,8 @@
       <div class="legal-note">
         🔒 Información verificada y protegida bajo custodia institucional.
       </div>
-
     </div>
-
   </div>
-
 </div>
 
 <!-- MODAL VISOR DE FOTOS -->
@@ -565,7 +658,7 @@
   </div>
 </div>
 
-<!-- MODAL RECUPERACIÓN DE CLAVE POR CÉDULA -->
+<!-- MODAL RECUPERACIÓN DE CLAVE -->
 <div id="modalRecuperacion" class="modal hidden">
   <div class="modal-dialog">
     <h3>🛡️ Recuperar Acceso</h3>
@@ -581,13 +674,17 @@
 </div>
 
 <script>
-  // PIN inicial por defecto asignado al titular
+  // PIN inicial por defecto
   const PIN_POR_DEFECTO = "1234";
 
-  // DATOS DEL TITULAR
+  // ==============================================================
+  // DATOS DEL TITULAR Y TIPO DE DOCUMENTO (Cambia aquí fácilmente)
+  // ==============================================================
   const DATOS_TITULAR = {
     nombre: "ANA MARIA CASTILLO FERNÁNDEZ",
     identificacion: "1971770040",
+    tipoDocumento: "Cédula de Ciudadanía", // <-- Cambia a "CURP", "DNI", "INE", etc.
+    archivoDocumento: "cedula.jpg",        // <-- Cambia a "curp.jpg" si subes una CURP
     entidad: "TRASCENDIENDO FRONTERAS - GEMMA Y NUBIA",
     estado: "VERIFICADO / ACTIVO"
   };
@@ -596,42 +693,114 @@
   const VERSION_ARCHIVOS = "1";
   let archivoImagenActual = "";
 
-  // Retorna el PIN activo
+  // ==============================================================
+  // CONFIGURACIÓN DE VISIBILIDAD (true = visible / false = oculto)
+  // ==============================================================
+  const DOCUMENTOS_ACTIVOS = {
+    // Identidad
+    tieneCedula: true,
+    tienePasaporte: true,
+
+    // Vouchers
+    tieneVouchers: true,
+    tieneVouchersActivacion: true,
+    tieneVouchersQFS: false,
+    tieneVouchersSalvandoVidas: false,
+    tieneVouchersArita: false,
+    tieneContrarecibos: true,
+
+    // Contratos (Documentos y Vouchers)
+    tieneContratos: true,
+    tieneNda: true,
+    tieneCis: true,
+    tieneW8: true,
+    tieneDdr: true,
+    tieneVouchersContratos: true
+  };
+
   function obtenerPinActivo() {
     return localStorage.getItem("tf_pin_usuario") || PIN_POR_DEFECTO;
   }
 
-  // CONFIGURACIÓN DE VISIBILIDAD DE DOCUMENTOS (true = visible, false = oculto)
-  const DOCUMENTOS_ACTIVOS = {
-    tienePasaporte: true,
-    tieneVouchers: true,
-    tieneContrarecibos: true,
-    tieneContratos: false,
-    tieneW8: true // <-- Cambia a true si tiene W-8BEN
-  };
+  function toggleCarpeta(id) {
+    const carpeta = document.getElementById(id);
+    if (carpeta) {
+      carpeta.classList.toggle("abierta");
+    }
+  }
 
   function aplicarConfiguracionDocumentos() {
-    const elPasaporte = document.getElementById("btnPasaporte");
-    if (elPasaporte && !DOCUMENTOS_ACTIVOS.tienePasaporte) {
-      elPasaporte.classList.add("hidden");
+    // Actualiza dinámicamente el nombre del documento (Cédula, CURP, etc.)
+    const txtDoc = document.getElementById("txtTipoDocumento");
+    if (txtDoc) {
+      txtDoc.innerText = DATOS_TITULAR.tipoDocumento;
     }
 
-    const elVouchers = document.getElementById("btnVouchers");
-    const elContrarecibos = document.getElementById("btnContrarecibos");
-    const elContratos = document.getElementById("btnContratos");
-    const elTitulo = document.getElementById("secParticipacionesTitulo");
+    const mapa = [
+      { id: "btnCedula", activo: DOCUMENTOS_ACTIVOS.tieneCedula },
+      { id: "btnPasaporte", activo: DOCUMENTOS_ACTIVOS.tienePasaporte },
+      { id: "btnVouchers", activo: DOCUMENTOS_ACTIVOS.tieneVouchers },
+      { id: "btnVouchersActivacion", activo: DOCUMENTOS_ACTIVOS.tieneVouchersActivacion },
+      { id: "btnVouchersQFS", activo: DOCUMENTOS_ACTIVOS.tieneVouchersQFS },
+      { id: "btnVouchersSalvandoVidas", activo: DOCUMENTOS_ACTIVOS.tieneVouchersSalvandoVidas },
+      { id: "btnVouchersArita", activo: DOCUMENTOS_ACTIVOS.tieneVouchersArita },
+      { id: "btnContrarecibos", activo: DOCUMENTOS_ACTIVOS.tieneContrarecibos },
+      { id: "btnContratos", activo: DOCUMENTOS_ACTIVOS.tieneContratos },
+      { id: "btnNda", activo: DOCUMENTOS_ACTIVOS.tieneNda },
+      { id: "btnCis", activo: DOCUMENTOS_ACTIVOS.tieneCis },
+      { id: "btnW8", activo: DOCUMENTOS_ACTIVOS.tieneW8 },
+      { id: "btnDdr", activo: DOCUMENTOS_ACTIVOS.tieneDdr },
+      { id: "btnContratosVouchers", activo: DOCUMENTOS_ACTIVOS.tieneVouchersContratos }
+    ];
 
-    if (elVouchers && !DOCUMENTOS_ACTIVOS.tieneVouchers) elVouchers.classList.add("hidden");
-    if (elContrarecibos && !DOCUMENTOS_ACTIVOS.tieneContrarecibos) elContrarecibos.classList.add("hidden");
-    if (elContratos && !DOCUMENTOS_ACTIVOS.tieneContratos) elContratos.classList.add("hidden");
+    mapa.forEach(function(item) {
+      const el = document.getElementById(item.id);
+      if (el) {
+        if (item.activo) el.classList.remove("hidden");
+        else el.classList.add("hidden");
+      }
+    });
 
-    if (elTitulo && !DOCUMENTOS_ACTIVOS.tieneVouchers && !DOCUMENTOS_ACTIVOS.tieneContrarecibos && !DOCUMENTOS_ACTIVOS.tieneContratos) {
-      elTitulo.classList.add("hidden");
+    // Oculta títulos de sección si ninguno de sus archivos está en true
+    const titIdentidad = document.getElementById("secIdentidadTitulo");
+    if (titIdentidad && !DOCUMENTOS_ACTIVOS.tieneCedula && !DOCUMENTOS_ACTIVOS.tienePasaporte) {
+      titIdentidad.classList.add("hidden");
     }
 
-    const elW8 = document.getElementById("btnW8");
-    if (elW8 && !DOCUMENTOS_ACTIVOS.tieneW8) {
-      elW8.classList.add("hidden");
+    const titVouchers = document.getElementById("secVouchersTitulo");
+    if (
+      titVouchers &&
+      !DOCUMENTOS_ACTIVOS.tieneVouchers &&
+      !DOCUMENTOS_ACTIVOS.tieneVouchersActivacion &&
+      !DOCUMENTOS_ACTIVOS.tieneVouchersQFS &&
+      !DOCUMENTOS_ACTIVOS.tieneVouchersSalvandoVidas &&
+      !DOCUMENTOS_ACTIVOS.tieneVouchersArita &&
+      !DOCUMENTOS_ACTIVOS.tieneContrarecibos
+    ) {
+      titVouchers.classList.add("hidden");
+    }
+
+    // Validación de subgrupos y carpeta de Contratos
+    const hayDocsContratos =
+      DOCUMENTOS_ACTIVOS.tieneContratos ||
+      DOCUMENTOS_ACTIVOS.tieneNda ||
+      DOCUMENTOS_ACTIVOS.tieneCis ||
+      DOCUMENTOS_ACTIVOS.tieneW8 ||
+      DOCUMENTOS_ACTIVOS.tieneDdr;
+
+    const hayVouchersContratos = DOCUMENTOS_ACTIVOS.tieneVouchersContratos;
+
+    const lblDocs = document.getElementById("lblContratosDocs");
+    if (lblDocs) lblDocs.classList.toggle("hidden", !hayDocsContratos);
+
+    const lblVouchers = document.getElementById("lblContratosVouchers");
+    if (lblVouchers) lblVouchers.classList.toggle("hidden", !hayVouchersContratos);
+
+    const carpetaContratos = document.getElementById("carpetaContratos");
+    const titContratos = document.getElementById("secContratosTitulo");
+    if (!hayDocsContratos && !hayVouchersContratos) {
+      if (carpetaContratos) carpetaContratos.classList.add("hidden");
+      if (titContratos) titContratos.classList.add("hidden");
     }
 
     // Inyecta la versión (?v=...) a los enlaces PDF para evitar caché viejo
@@ -650,7 +819,6 @@
 
     if (pinIngresado === pinActual) {
       if (error) error.style.display = "none";
-      
       const yaCambioClave = localStorage.getItem("tf_pin_cambiado");
       if (!yaCambioClave) {
         mostrarModalCambioPIN(true);
@@ -668,19 +836,16 @@
   function desbloquearAcceso() {
     const pinView = document.getElementById("pinView");
     const docsView = document.getElementById("docsView");
-
     if (pinView) pinView.classList.add("hidden");
     if (docsView) docsView.classList.remove("hidden");
     aplicarConfiguracionDocumentos();
   }
 
-  // GESTIÓN DE MODAL DE CAMBIO DE PIN
   function mostrarModalCambioPIN(esObligatorio) {
     const modal = document.getElementById("modalCambioPIN");
     const titulo = document.getElementById("tituloCambioPIN");
     const desc = document.getElementById("descCambioPIN");
     const error = document.getElementById("errorCambioPIN");
-
     document.getElementById("inputNuevoPIN").value = "";
     document.getElementById("inputConfirmarPIN").value = "";
     if (error) error.style.display = "none";
@@ -692,7 +857,6 @@
       titulo.innerText = "🔑 Modificar PIN de Acceso";
       desc.innerText = "Ingrese su nuevo PIN personal.";
     }
-
     if (modal) modal.classList.remove("hidden");
   }
 
@@ -706,7 +870,6 @@
       error.style.display = "block";
       return;
     }
-
     if (nuevo !== confirmar) {
       error.innerText = "Las claves no coinciden. Verifíquelas.";
       error.style.display = "block";
@@ -715,20 +878,16 @@
 
     localStorage.setItem("tf_pin_usuario", nuevo);
     localStorage.setItem("tf_pin_cambiado", "true");
-
     const modal = document.getElementById("modalCambioPIN");
     if (modal) modal.classList.add("hidden");
-
     alert("¡PIN asignado con éxito!");
     desbloquearAcceso();
   }
 
-  // GESTIÓN DE RECUPERACIÓN DE CLAVE
   function abrirModalRecuperacion() {
     const modal = document.getElementById("modalRecuperacion");
     const input = document.getElementById("inputDocRecuperar");
     const error = document.getElementById("errorRecuperacion");
-
     if (input) input.value = "";
     if (error) error.style.display = "none";
     if (modal) modal.classList.remove("hidden");
@@ -746,10 +905,8 @@
 
     if (docIngresado === DATOS_TITULAR.identificacion.trim()) {
       cerrarModalRecuperacion();
-
       localStorage.removeItem("tf_pin_usuario");
       localStorage.removeItem("tf_pin_cambiado");
-
       mostrarModalCambioPIN(true);
     } else {
       if (error) {
@@ -763,7 +920,6 @@
     const elTitulo = document.getElementById("modalTitulo");
     const elImg = document.getElementById("modalImg");
     const modal = document.getElementById("modalVisor");
-
     archivoImagenActual = archivo;
     if (elTitulo) elTitulo.innerText = titulo;
     if (elImg) elImg.src = archivo + "?v=" + VERSION_ARCHIVOS;
@@ -800,14 +956,12 @@
         if (e.key === "Enter") validarPIN();
       });
     }
-
     const inputConfirmar = document.getElementById("inputConfirmarPIN");
     if (inputConfirmar) {
       inputConfirmar.addEventListener("keyup", function(e) {
         if (e.key === "Enter") guardarNuevoPIN();
       });
     }
-
     const inputDoc = document.getElementById("inputDocRecuperar");
     if (inputDoc) {
       inputDoc.addEventListener("keyup", function(e) {
@@ -824,19 +978,26 @@
     const urlBase = origen + rutaCarpeta;
 
     const listaDocumentos = [
-      { nombre: "Cédula de Ciudadanía (Soporte biométrico)", archivo: "cedula.jpg", tipo: "IMAGEN", visible: true },
+      // Identidad
+      { nombre: `${DATOS_TITULAR.tipoDocumento} (Soporte biométrico)`, archivo: DATOS_TITULAR.archivoDocumento, tipo: "IMAGEN", visible: DOCUMENTOS_ACTIVOS.tieneCedula },
       { nombre: "Pasaporte Oficial Vigente", archivo: "pasaporte.jpg", tipo: "IMAGEN", visible: DOCUMENTOS_ACTIVOS.tienePasaporte },
+      // Vouchers
       { nombre: "Vouchers de Participación", archivo: "vouchers.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneVouchers },
+      { nombre: "Vouchers de Activación", archivo: "vouchers_activacion.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneVouchersActivacion },
+      { nombre: "Vouchers QFS", archivo: "vouchers_qfs.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneVouchersQFS },
+      { nombre: "Vouchers Salvando Vidas", archivo: "vouchers_salvando_vidas.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneVouchersSalvandoVidas },
+      { nombre: "Vouchers Arita la Plebeya", archivo: "vouchers_arita_la_plebeya.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneVouchersArita },
       { nombre: "Contrarecibos", archivo: "contrarecibos.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneContrarecibos },
+      // Contratos (Documentos y Vouchers)
       { nombre: "Contratos", archivo: "contratos.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneContratos },
-      { nombre: "Acuerdo de Confidencialidad (NDA)", archivo: "nda.pdf", tipo: "PDF", visible: true },
-      { nombre: "CIS", archivo: "cis.pdf", tipo: "PDF", visible: true },
+      { nombre: "Vouchers de Contratos", archivo: "vouchers_contratos.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneVouchersContratos },
+      { nombre: "Acuerdo de Confidencialidad (NDA)", archivo: "nda.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneNda },
+      { nombre: "CIS", archivo: "cis.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneCis },
       { nombre: "W-8BEN", archivo: "w8.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneW8 },
-      { nombre: "DDR", archivo: "ddr.pdf", tipo: "PDF", visible: true }
+      { nombre: "DDR", archivo: "ddr.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneDdr }
     ];
 
     let filasTabla = '';
-
     listaDocumentos.forEach(function(doc) {
       if (doc.visible) {
         const linkCompleto = urlBase + doc.archivo;
@@ -978,10 +1139,7 @@
     window.addEventListener('load', function() {
       navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
         .then(function(reg) {
-          // 1. Revisa cambios al abrir
           reg.update();
-
-          // 2. Revisa cambios cada vez que el usuario vuelve a abrir la app minimizada
           document.addEventListener('visibilitychange', function() {
             if (document.visibilityState === 'visible') {
               reg.update();
@@ -1000,6 +1158,5 @@
     });
   }
 </script>
-
 </body>
 </html>
