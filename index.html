@@ -217,63 +217,6 @@
       font-size: 16px;
     }
 
-    /* ACORDEÓN DE CONTRATOS */
-    .carpeta-programa {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-gold);
-      border-radius: 12px;
-      overflow: hidden;
-      margin-bottom: 10px;
-    }
-
-    .carpeta-header {
-      padding: 13px 14px;
-      background: rgba(212, 175, 55, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--gold-light);
-      user-select: none;
-    }
-
-    .carpeta-header:hover {
-      background: rgba(212, 175, 55, 0.16);
-    }
-
-    .carpeta-header .icono-flecha {
-      transition: transform 0.3s ease;
-      font-size: 12px;
-      color: var(--gold);
-    }
-
-    .carpeta-programa.abierta .carpeta-header .icono-flecha {
-      transform: rotate(90deg);
-    }
-
-    .carpeta-contenido {
-      display: none;
-      padding: 10px;
-      flex-direction: column;
-      gap: 8px;
-      background: rgba(3, 13, 26, 0.6);
-      border-top: 1px solid rgba(212, 175, 55, 0.15);
-    }
-
-    .carpeta-programa.abierta .carpeta-contenido {
-      display: flex;
-    }
-
-    .sub-seccion-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: #94a3b8;
-      text-transform: uppercase;
-      margin: 4px 0 2px 4px;
-    }
-
     /* BOTONES INFERIORES */
     .btn-reporte {
       width: 100%;
@@ -534,7 +477,6 @@
           <span class="doc-arrow">›</span>
         </a>
 
-        <!-- Contrarecibos dentro de Vouchers -->
         <a id="btnContrarecibos" href="contrarecibos.pdf" target="_blank" class="doc-item">
           <div class="doc-left">
             <span>📑</span>
@@ -545,72 +487,66 @@
         </a>
       </div>
 
-      <!-- 3. CONTRATOS (CARPETA PRINCIPAL CON DOCUMENTOS Y VOUCHERS) -->
+      <!-- 3. CONTRATOS (Contratos y Vouchers de Contratos) -->
       <div class="section-title" id="secContratosTitulo">Contratos</div>
-      <div class="carpeta-programa" id="carpetaContratos">
-        <div class="carpeta-header" onclick="toggleCarpeta('carpetaContratos')">
-          <span>📂 Contratos y Expediente</span>
-          <span class="icono-flecha">▶</span>
-        </div>
-        <div class="carpeta-contenido">
-          <!-- Subgrupo: Documentos -->
-          <span class="sub-seccion-label" id="lblContratosDocs">📄 Documentos:</span>
-          <a id="btnContratos" href="contratos.pdf" target="_blank" class="doc-item">
-            <div class="doc-left">
-              <span>✒️</span>
-              <span>Contratos</span>
-              <span class="badge-tipo badge-pdf">PDF</span>
-            </div>
-            <span class="doc-arrow">›</span>
-          </a>
+      <div class="docs-list">
+        <a id="btnContratos" href="contratos.pdf" target="_blank" class="doc-item">
+          <div class="doc-left">
+            <span>✒️</span>
+            <span>Contratos</span>
+            <span class="badge-tipo badge-pdf">PDF</span>
+          </div>
+          <span class="doc-arrow">›</span>
+        </a>
 
-          <a id="btnNda" href="nda.pdf" target="_blank" class="doc-item">
-            <div class="doc-left">
-              <span>📜</span>
-              <span>Acuerdo NDA</span>
-              <span class="badge-tipo badge-pdf">PDF</span>
-            </div>
-            <span class="doc-arrow">›</span>
-          </a>
+        <a id="btnContratosVouchers" href="vouchers_contratos.pdf" target="_blank" class="doc-item">
+          <div class="doc-left">
+            <span>🧾</span>
+            <span>Vouchers de Contratos</span>
+            <span class="badge-tipo badge-pdf">PDF</span>
+          </div>
+          <span class="doc-arrow">›</span>
+        </a>
+      </div>
 
-          <a id="btnCis" href="cis.pdf" target="_blank" class="doc-item">
-            <div class="doc-left">
-              <span>🛡️</span>
-              <span>CIS</span>
-              <span class="badge-tipo badge-pdf">PDF</span>
-            </div>
-            <span class="doc-arrow">›</span>
-          </a>
+      <!-- 4. DOCUMENTOS LEGALES (NDA, CIS, W-8BEN, DDR) -->
+      <div class="section-title" id="secDocumentosTitulo">Documentos</div>
+      <div class="docs-list">
+        <a id="btnNda" href="nda.pdf" target="_blank" class="doc-item">
+          <div class="doc-left">
+            <span>📜</span>
+            <span>Acuerdo NDA</span>
+            <span class="badge-tipo badge-pdf">PDF</span>
+          </div>
+          <span class="doc-arrow">›</span>
+        </a>
 
-          <a id="btnW8" href="w8.pdf" target="_blank" class="doc-item">
-            <div class="doc-left">
-              <span>📑</span>
-              <span>W-8BEN</span>
-              <span class="badge-tipo badge-pdf">PDF</span>
-            </div>
-            <span class="doc-arrow">›</span>
-          </a>
+        <a id="btnCis" href="cis.pdf" target="_blank" class="doc-item">
+          <div class="doc-left">
+            <span>🛡️</span>
+            <span>CIS</span>
+            <span class="badge-tipo badge-pdf">PDF</span>
+          </div>
+          <span class="doc-arrow">›</span>
+        </a>
 
-          <a id="btnDdr" href="ddr.pdf" target="_blank" class="doc-item">
-            <div class="doc-left">
-              <span>💼</span>
-              <span>Reporte DDR</span>
-              <span class="badge-tipo badge-pdf">PDF</span>
-            </div>
-            <span class="doc-arrow">›</span>
-          </a>
+        <a id="btnW8" href="w8.pdf" target="_blank" class="doc-item">
+          <div class="doc-left">
+            <span>📑</span>
+            <span>W-8BEN</span>
+            <span class="badge-tipo badge-pdf">PDF</span>
+          </div>
+          <span class="doc-arrow">›</span>
+        </a>
 
-          <!-- Subgrupo: Vouchers dentro de Contratos -->
-          <span class="sub-seccion-label" id="lblContratosVouchers" style="margin-top: 6px;">🧾 Vouchers:</span>
-          <a id="btnContratosVouchers" href="vouchers_contratos.pdf" target="_blank" class="doc-item">
-            <div class="doc-left">
-              <span>🧾</span>
-              <span>Vouchers de Contratos</span>
-              <span class="badge-tipo badge-pdf">PDF</span>
-            </div>
-            <span class="doc-arrow">›</span>
-          </a>
-        </div>
+        <a id="btnDdr" href="ddr.pdf" target="_blank" class="doc-item">
+          <div class="doc-left">
+            <span>💼</span>
+            <span>Reporte DDR</span>
+            <span class="badge-tipo badge-pdf">PDF</span>
+          </div>
+          <span class="doc-arrow">›</span>
+        </a>
       </div>
 
       <!-- BOTÓN PARA GENERAR REPORTE COMPLETO -->
@@ -697,11 +633,11 @@
   // CONFIGURACIÓN DE VISIBILIDAD (true = visible / false = oculto)
   // ==============================================================
   const DOCUMENTOS_ACTIVOS = {
-    // Identidad
+    // 1. Identidad
     tieneCedula: true,
     tienePasaporte: true,
 
-    // Vouchers
+    // 2. Vouchers
     tieneVouchers: true,
     tieneVouchersActivacion: true,
     tieneVouchersQFS: false,
@@ -709,24 +645,19 @@
     tieneVouchersArita: false,
     tieneContrarecibos: true,
 
-    // Contratos (Documentos y Vouchers)
+    // 3. Contratos
     tieneContratos: true,
+    tieneVouchersContratos: true,
+
+    // 4. Documentos (NDA, CIS, W8, DDR)
     tieneNda: true,
     tieneCis: true,
     tieneW8: true,
-    tieneDdr: true,
-    tieneVouchersContratos: true
+    tieneDdr: true
   };
 
   function obtenerPinActivo() {
     return localStorage.getItem("tf_pin_usuario") || PIN_POR_DEFECTO;
-  }
-
-  function toggleCarpeta(id) {
-    const carpeta = document.getElementById(id);
-    if (carpeta) {
-      carpeta.classList.toggle("abierta");
-    }
   }
 
   function aplicarConfiguracionDocumentos() {
@@ -746,11 +677,11 @@
       { id: "btnVouchersArita", activo: DOCUMENTOS_ACTIVOS.tieneVouchersArita },
       { id: "btnContrarecibos", activo: DOCUMENTOS_ACTIVOS.tieneContrarecibos },
       { id: "btnContratos", activo: DOCUMENTOS_ACTIVOS.tieneContratos },
+      { id: "btnContratosVouchers", activo: DOCUMENTOS_ACTIVOS.tieneVouchersContratos },
       { id: "btnNda", activo: DOCUMENTOS_ACTIVOS.tieneNda },
       { id: "btnCis", activo: DOCUMENTOS_ACTIVOS.tieneCis },
       { id: "btnW8", activo: DOCUMENTOS_ACTIVOS.tieneW8 },
-      { id: "btnDdr", activo: DOCUMENTOS_ACTIVOS.tieneDdr },
-      { id: "btnContratosVouchers", activo: DOCUMENTOS_ACTIVOS.tieneVouchersContratos }
+      { id: "btnDdr", activo: DOCUMENTOS_ACTIVOS.tieneDdr }
     ];
 
     mapa.forEach(function(item) {
@@ -780,27 +711,20 @@
       titVouchers.classList.add("hidden");
     }
 
-    // Validación de subgrupos y carpeta de Contratos
-    const hayDocsContratos =
-      DOCUMENTOS_ACTIVOS.tieneContratos ||
-      DOCUMENTOS_ACTIVOS.tieneNda ||
-      DOCUMENTOS_ACTIVOS.tieneCis ||
-      DOCUMENTOS_ACTIVOS.tieneW8 ||
-      DOCUMENTOS_ACTIVOS.tieneDdr;
-
-    const hayVouchersContratos = DOCUMENTOS_ACTIVOS.tieneVouchersContratos;
-
-    const lblDocs = document.getElementById("lblContratosDocs");
-    if (lblDocs) lblDocs.classList.toggle("hidden", !hayDocsContratos);
-
-    const lblVouchers = document.getElementById("lblContratosVouchers");
-    if (lblVouchers) lblVouchers.classList.toggle("hidden", !hayVouchersContratos);
-
-    const carpetaContratos = document.getElementById("carpetaContratos");
     const titContratos = document.getElementById("secContratosTitulo");
-    if (!hayDocsContratos && !hayVouchersContratos) {
-      if (carpetaContratos) carpetaContratos.classList.add("hidden");
-      if (titContratos) titContratos.classList.add("hidden");
+    if (titContratos && !DOCUMENTOS_ACTIVOS.tieneContratos && !DOCUMENTOS_ACTIVOS.tieneVouchersContratos) {
+      titContratos.classList.add("hidden");
+    }
+
+    const titDocumentos = document.getElementById("secDocumentosTitulo");
+    if (
+      titDocumentos &&
+      !DOCUMENTOS_ACTIVOS.tieneNda &&
+      !DOCUMENTOS_ACTIVOS.tieneCis &&
+      !DOCUMENTOS_ACTIVOS.tieneW8 &&
+      !DOCUMENTOS_ACTIVOS.tieneDdr
+    ) {
+      titDocumentos.classList.add("hidden");
     }
 
     // Inyecta la versión (?v=...) a los enlaces PDF para evitar caché viejo
@@ -978,19 +902,20 @@
     const urlBase = origen + rutaCarpeta;
 
     const listaDocumentos = [
-      // Identidad
+      // 1. Identidad
       { nombre: `${DATOS_TITULAR.tipoDocumento} (Soporte biométrico)`, archivo: DATOS_TITULAR.archivoDocumento, tipo: "IMAGEN", visible: DOCUMENTOS_ACTIVOS.tieneCedula },
       { nombre: "Pasaporte Oficial Vigente", archivo: "pasaporte.jpg", tipo: "IMAGEN", visible: DOCUMENTOS_ACTIVOS.tienePasaporte },
-      // Vouchers
+      // 2. Vouchers
       { nombre: "Vouchers de Participación", archivo: "vouchers.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneVouchers },
       { nombre: "Vouchers de Activación", archivo: "vouchers_activacion.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneVouchersActivacion },
       { nombre: "Vouchers QFS", archivo: "vouchers_qfs.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneVouchersQFS },
       { nombre: "Vouchers Salvando Vidas", archivo: "vouchers_salvando_vidas.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneVouchersSalvandoVidas },
       { nombre: "Vouchers Arita la Plebeya", archivo: "vouchers_arita_la_plebeya.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneVouchersArita },
       { nombre: "Contrarecibos", archivo: "contrarecibos.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneContrarecibos },
-      // Contratos (Documentos y Vouchers)
+      // 3. Contratos
       { nombre: "Contratos", archivo: "contratos.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneContratos },
       { nombre: "Vouchers de Contratos", archivo: "vouchers_contratos.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneVouchersContratos },
+      // 4. Documentos
       { nombre: "Acuerdo de Confidencialidad (NDA)", archivo: "nda.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneNda },
       { nombre: "CIS", archivo: "cis.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneCis },
       { nombre: "W-8BEN", archivo: "w8.pdf", tipo: "PDF", visible: DOCUMENTOS_ACTIVOS.tieneW8 },
